@@ -1,0 +1,2 @@
+https://github.com/NousResearch/hermes-agent.git
+bf0203a794a07aac3ff764972ab9087baa4e4f4e

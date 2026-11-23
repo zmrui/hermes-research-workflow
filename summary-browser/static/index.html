@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="浏览 Hermes 收集的论文总结与 PDF">
+  <title>Hermes · 文献阅读室</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Hermes 文献阅读室首页"><span class="logo">H</span><span>Hermes <small>文献阅读室</small></span></a>
+    <span class="topnote">把收集，变成理解。</span>
+    <button id="refresh" class="button" type="button">↻ 刷新文献</button>
+  </header>
+  <div class="workspace">
+    <aside class="library" aria-label="文献库">
+      <div class="library-head">
+        <div class="eyebrow">YOUR RESEARCH LIBRARY</div>
+        <h1>读过，才有连接。</h1>
+        <p id="stats" aria-live="polite">正在读取文献库…</p>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索标题、总结或批注" aria-label="搜索总结与批注全文"></label>
+        <div class="filters">
+          <label>文献集合<select id="collection"><option value="">全部集合</option></select></label>
+          <label>文件类型<select id="kind"><option value="">全部文件</option><option value="paper">逐篇总结</option><option value="overview">索引与汇编</option></select></label>
+        </div>
+        <label class="rating-filter">阅读标注<select id="rating-filter"><option value="">所有标注</option></select></label>
+        <div class="list-toolbar"><span id="count" aria-live="polite"></span><select id="sort" aria-label="排序"><option value="title">按标题排序</option><option value="modified">最近更新</option><option value="year">年份优先</option></select></div>
+      </div>
+      <nav id="documents" class="documents" aria-label="总结列表"></nav>
+      <div class="library-foot">Hermes 新增的总结，可随时刷新读取。</div>
+    </aside>
+    <main id="reader" class="reader" aria-label="总结阅读区域">
+      <div class="welcome"><div class="eyebrow">A SPACE FOR UNDERSTANDING</div><h2>从一篇论文开始。</h2><p>选择左侧总结，阅读方法、发现与证据。</p></div>
+    </main>
+    <aside id="outline" class="outline" aria-label="文章目录"></aside>
+  </div>
+</body>
+</html>

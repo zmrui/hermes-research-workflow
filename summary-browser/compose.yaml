@@ -1,0 +1,24 @@
+services:
+  summary-browser:
+    build: .
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-8080}:8080"
+    volumes:
+      - type: bind
+        source: ${COLLECTIONS_DIR:?Set absolute COLLECTIONS_DIR}
+        target: /data
+        read_only: true
+      - type: bind
+        source: ${ANNOTATIONS_DIR:?Set absolute ANNOTATIONS_DIR}
+        target: /state
+      - type: bind
+        source: ${SUMMARIZER_STATE_DIR:?Set absolute legacy SUMMARIZER_STATE_DIR}
+        target: /summarizer-state
+        read_only: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

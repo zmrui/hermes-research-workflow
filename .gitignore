@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+.local/
+state/
+backups/
+*.sqlite*
+*.db
+*.db-*
+*.log
+auth.json
+config.yaml
+*.pdf
+*.jsonl

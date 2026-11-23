@@ -1,0 +1,27 @@
+agent:
+  reasoning_effort: medium
+  service_tier: fast
+delegation:
+  max_concurrent_children: 5
+  max_spawn_depth: 1
+  orchestrator_enabled: false
+  oneshot_max_children: 0
+skills:
+  auto_load:
+  - paper-summary
+platform_toolsets:
+  cli:
+  - file
+  - terminal
+  - skills
+  - vision
+  - web
+  - browser
+  - clarify
+  - delegation
+model:
+  default: gpt-6.1-sol
+  provider: openai-codex
+terminal:
+  backend: local
+  cwd: /absolute/path/to/paper-summarizer

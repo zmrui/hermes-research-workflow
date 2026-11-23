@@ -1,0 +1,27 @@
+agent:
+  reasoning_effort: medium
+skills:
+  auto_load:
+  - research-collector
+platform_toolsets:
+  cli:
+  - browser
+  - clarify
+  - code_execution
+  - computer_use
+  - connections
+  - cronjob
+  - delegation
+  - file
+  - memory
+  - session_search
+  - skills
+  - terminal
+  - todo
+  - vision
+  - web
+model:
+  default: gpt-6.1-sol
+  provider: openai-codex
+terminal:
+  backend: local

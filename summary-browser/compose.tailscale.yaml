@@ -1,0 +1,6 @@
+# Add the host's Tailscale IPv4 binding alongside the localhost binding.
+# Use together with compose.yaml; see README.md.
+services:
+  summary-browser:
+    ports:
+      - "${TAILSCALE_IP:?Set TAILSCALE_IP to the output of tailscale ip -4}:${PORT:-8080}:8080"

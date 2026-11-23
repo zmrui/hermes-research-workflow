@@ -1,0 +1,7 @@
+*
+!app.py
+!vendor/
+!vendor/**
+!static/
+!static/**
+**/__pycache__/
