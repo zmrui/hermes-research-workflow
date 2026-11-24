@@ -13,11 +13,15 @@ proposed method answers that need.
 
 Follow this reasoning chain as the highest-priority task:
 
-1. Why does this research problem arise? Identify the paper-supported situation,
-   unmet need, gap or changed condition that leads to the question.
-2. What exact problem is studied? State the research object and goal after the
-   motivating link is clear; keep an optimization objective or metric as the
-   operational formulation rather than the motivation itself.
+1. Why does this research problem arise? Identify what must be understood,
+   measured, predicted or enabled before describing the cost of doing so. Recover
+   the paper-supported situation, unmet need, gap or changed condition that creates
+   that requirement. For executable or interactive artifacts, ask why static,
+   functional or generation-time evidence is insufficient to establish behavior
+   under operating conditions.
+2. What exact problem is studied? State the research object and goal after that
+   evidence/capability requirement is clear; keep an optimization objective or
+   metric as the operational formulation rather than the motivation itself.
 3. Why does solving it matter? State only consequences, stakes or capabilities
    supported by the paper.
 4. Why is the original problem difficult? Identify inherent technical obstacles
@@ -73,10 +77,20 @@ venue judgment or independent literature-level novelty claim is part of this tas
 
 ### Problem formation
 
-Research Problem should connect the motivating situation, need or gap to the actual
-research question. Keep these ideas together as a causal explanation rather than
-scattering correct nouns across sections. The exact source chain varies by paper;
-do not force a fixed historical narrative.
+Research Problem should connect the motivating situation, evidence or capability
+requirement, obstacle and actual research question. First establish what the reader
+needs to know or obtain and why that need exists; only then explain why obtaining it
+is difficult, expensive or otherwise blocked. A cost bottleneck is often an obstacle
+to the research need, not the origin of the need itself.
+
+For executable or environment-dependent systems, preserve the paper-supported link
+from artifact execution and environment interaction to the need for behavioral
+evidence when that link motivates the work. Do not let a fast-generation/slow-
+evaluation contrast replace the deeper explanation of why evaluation is required.
+
+Keep these ideas together as a causal explanation rather than scattering correct
+nouns across sections. The exact source chain varies by paper; do not force a fixed
+historical narrative.
 
 Research Significance explains why resolution matters according to the paper. It
 covers supported consequences, stakes or enabled capabilities. A stated gap alone
@@ -141,8 +155,12 @@ This rule applies to implementation detail, provenance residue, validation notes
 limitations, negative statements and caveats. Prefer narrowing or rewriting an
 overbroad claim to appending a defensive disclaimer. Keep a contrast or negative
 statement when it explains why the problem arises, why an approach is insufficient,
-how a mechanism works or where an essential boundary lies. Omit exclusions whose
-only role is preventing an unraised hypothetical misunderstanding.
+how a mechanism works or where an essential boundary lies.
+
+A caveat belongs in the final summary only when removing it would make a retained
+affirmative claim materially false or misleading. Do not introduce a stronger
+hypothetical claim merely to deny it. Omit exclusions whose only role is preventing
+an unraised hypothetical misunderstanding.
 
 Keep Background limited to field context needed to understand the paper. Keep Scope
 and Limitations limited to boundaries that materially affect the core mechanism,

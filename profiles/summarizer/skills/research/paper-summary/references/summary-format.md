@@ -33,10 +33,17 @@ Use these three exact subsections in this order.
 
 ### Research Problem
 
-Explain why the research problem arises and what exact question is studied. Connect
-the paper-supported situation, unmet need, gap or changed condition to the research
-question before giving operational metrics or optimization objectives. Preserve the
-authors' causal explanation without forcing links they do not make.
+Explain why the research problem arises and what exact question is studied. First
+identify what evidence, understanding or capability is required and why that
+requirement exists; then explain the obstacle that makes obtaining it difficult.
+Connect the paper-supported situation, unmet need, gap or changed condition to the
+research question before giving operational metrics or optimization objectives.
+
+For executable or environment-dependent artifacts, preserve the source-supported
+reason runtime behavior must be observed when that is what creates the evaluation
+need. Do not reduce such a problem to generation being fast and evaluation being
+expensive. Preserve the authors' causal explanation without forcing links they do
+not make.
 
 ### Research Significance
 
@@ -101,7 +108,9 @@ the core summary. Otherwise state that none were separately identified.
 
 Include only boundaries or evidence gaps that materially affect the core mechanism,
 results or their interpretation. Prefer putting an essential qualifier beside the
-claim it qualifies. Avoid inventories of hypothetical non-guarantees.
+claim it qualifies. A caveat is worth keeping only when its removal would make a
+retained affirmative claim materially false or misleading; do not invent a stronger
+hypothetical claim in order to deny it.
 
 ## Evidence Notes
 
