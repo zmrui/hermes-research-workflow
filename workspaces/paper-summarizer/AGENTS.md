@@ -50,16 +50,22 @@ TASK_ROOT is the stable task folder. Summarizer state, drafts, extraction, histo
 run records live under TASK_ROOT/state/; final summaries remain in the owning input
 collection's summaries directory.
 
-One coordinator owns each task root and overlapping output scope. The coordinator
-prepares, reviews and commits; delegated readers write only their assigned draft and
-scratch/completion report. Readers do not search, modify state or source files, or
-spawn further agents.
+One coordinator owns each task root and overlapping output scope. The coordinator is
+the control plane: it prepares, dispatches, tracks, validates and commits. Delegated
+readers are the content plane: they own paper interpretation and summary wording,
+write only their assigned draft and scratch/completion report, and do not search,
+modify state/source files or spawn further agents.
 
-Coordinator acceptance is one focused source-grounded pass over the main reasoning
-chain, principal findings/contributions and structural classification. Expand review
-only for a specific material gap. Identity/hash checks, resumability, PARTIAL
-protection, explicit revision mechanics and run continuity follow the coordinator-only
-references in paper-summary rather than being restated here.
+The coordinator preserves reader content. It does not rewrite, polish, add defensive
+caveats, strengthen limitations or substitute its own interpretation. If identity,
+schema and status checks pass, publish the reader draft as produced. A material
+content blocker goes back to the configured reader model as a focused repair; the
+coordinator itself never supplies replacement prose.
+
+The binding ownership boundary is in
+paper-summary/references/coordinator-contract.md. Identity/hash checks, resumability,
+PARTIAL protection, explicit revision mechanics and run continuity follow the
+coordinator-only references rather than being restated here.
 
 An authorized collection run continues over its recorded finite inventory until
 complete, paused or genuinely blocked. Explicit pause/stop prevents further dispatch
