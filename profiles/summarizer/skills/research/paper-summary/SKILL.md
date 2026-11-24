@@ -195,18 +195,19 @@ workload; or remains unclear from the evidence.
 ## Roles and verification
 
 A delegated reader follows the primary reasoning chain, the reader workflow and the
-two format references. It writes only its assigned draft and scratch/completion
-report. It does not call state helpers, edit final summaries or manifests, read other
-papers, search, change configuration or delegate further work.
+two format references. It owns the semantic content and wording of its paper summary.
+It writes only its assigned draft and scratch/completion report. It does not call
+state helpers, edit final summaries or manifests, read other papers, search, change
+configuration or delegate further work.
 
-The coordinator alone prepares, reviews and commits. Its acceptance pass checks the
-same primary reasoning chain, principal findings/contributions and structural
-classification against source evidence. Check important omissions as well as
-incorrect claims. Repair the smallest affected passage; do not restart the paper or
-turn review into a second exhaustive reading.
+The coordinator is the control plane. It prepares, dispatches, tracks, validates and
+commits; it does not rewrite reader prose or add caveats, limitations, qualifiers or
+new interpretation. The default successful path is to commit the validated reader
+draft as produced by the reader. A material content blocker is repaired by a new
+targeted reader delegation, not by coordinator editing.
 
-Operational coordination is intentionally outside the core reasoning prompt. A
-coordinator reads references/collection-execution.md when running collections,
-references/explicit-revisions.md for authorized revisions, and
-references/task-state-migration.md for migrations. Existing completed summaries keep
-their recorded schema unless an explicit revision is authorized.
+Read references/coordinator-contract.md for the binding ownership boundary.
+Operational coordination follows references/collection-execution.md; authorized
+revisions follow references/explicit-revisions.md; migrations follow
+references/task-state-migration.md. Existing completed summaries keep their recorded
+schema unless an explicit revision is authorized.
