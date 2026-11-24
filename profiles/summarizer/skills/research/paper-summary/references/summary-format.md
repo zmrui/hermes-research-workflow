@@ -33,17 +33,19 @@ Use these three exact subsections in this order.
 
 ### Research Problem
 
-Explain why the research problem arises and what exact question is studied. First
-identify what evidence, understanding or capability is required and why that
-requirement exists; then explain the obstacle that makes obtaining it difficult.
-Connect the paper-supported situation, unmet need, gap or changed condition to the
-research question before giving operational metrics or optimization objectives.
+Explain why the research problem arises and what exact question is studied. Start by
+identifying what changed in the object, capability or operating setting that creates
+the research need. Then identify what evidence, understanding or capability that
+change requires and why; only after that explain the obstacle that makes obtaining it
+difficult. Connect this source-supported chain to the research question before giving
+operational metrics or optimization objectives.
 
 For executable or environment-dependent artifacts, preserve the source-supported
-reason runtime behavior must be observed when that is what creates the evaluation
-need. Do not reduce such a problem to generation being fast and evaluation being
-expensive. Preserve the authors' causal explanation without forcing links they do
-not make.
+transition from the generated/executable artifact, through runtime interaction with
+its operating environment, to the need for behavioral evidence when that transition
+motivates the work. Do not reduce such a problem to generation being fast and
+evaluation being expensive. Preserve the authors' causal explanation without forcing
+links they do not make.
 
 ### Research Significance
 

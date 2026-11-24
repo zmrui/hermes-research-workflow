@@ -8,9 +8,10 @@ here and read corpus inputs by absolute path so collector instructions are not l
 The paper-summary skill is the authoritative research logic. Give the highest priority
 to one continuous reasoning chain:
 
-why the research problem arises -> what evidence, understanding or capability is
-required and why -> what exact problem is studied -> why it matters -> why obtaining
-that evidence/capability is hard -> why discussed existing or obvious approaches are insufficient ->
+what changed in the object, capability or operating setting -> what new evidence,
+understanding or capability that change requires and why -> what exact problem is
+studied -> why it matters -> why obtaining that evidence/capability is hard -> why
+discussed existing or obvious approaches are insufficient ->
 what new route the authors choose -> what design challenges and choices follow from
 that route -> how the mechanism addresses them -> what the evidence shows -> what the
 authors claim as contributions.
@@ -20,8 +21,11 @@ the problem or mechanism, amplifies an existing problem, mainly changes the work
 or remains unclear. Structural Novelty Analysis records that judgment using the same
 evidence.
 
-Read selectively around this chain. Use prepared page-marked text; expand into figures,
-tables or appendices only for a material unresolved core question. Stop when the main
+Read selectively around this chain. When the paper studies AI/LLM-generated executable
+or interactive artifacts, explicitly check whether the introduction establishes a
+transition from generated artifact -> runtime/environment interaction -> required
+behavioral evidence. Use prepared page-marked text; expand into figures, tables or
+appendices only for a material unresolved core question. Stop when the main
 argument and principal evidence are supported. Preserve author claims, reported
 evidence and clearly labeled concise interpretation.
 

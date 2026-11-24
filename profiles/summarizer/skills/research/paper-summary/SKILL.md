@@ -13,27 +13,31 @@ proposed method answers that need.
 
 Follow this reasoning chain as the highest-priority task:
 
-1. Why does this research problem arise? Identify what must be understood,
-   measured, predicted or enabled before describing the cost of doing so. Recover
-   the paper-supported situation, unmet need, gap or changed condition that creates
-   that requirement. For executable or interactive artifacts, ask why static,
-   functional or generation-time evidence is insufficient to establish behavior
-   under operating conditions.
-2. What exact problem is studied? State the research object and goal after that
-   evidence/capability requirement is clear; keep an optimization objective or
-   metric as the operational formulation rather than the motivation itself.
-3. Why does solving it matter? State only consequences, stakes or capabilities
+1. What changed in the object, capability or operating setting that creates the
+   research need? Identify the paper-supported transition before jumping to cost or
+   method. When AI/LLM produces a new kind of artifact or capability, ask what is now
+   being evaluated about that artifact itself rather than only about generation-time
+   output.
+2. What evidence, understanding or capability does that change require, and why?
+   For executable or interactive artifacts, ask whether behavior emerges through
+   execution or environment interaction, and why static, functional or generation-
+   time evidence is insufficient for the behavior the paper needs to assess.
+3. What exact problem is studied? State the research object and goal after the
+   object/setting change and evidence/capability requirement are clear; keep an
+   optimization objective or metric as the operational formulation rather than the
+   motivation itself.
+4. Why does solving it matter? State only consequences, stakes or capabilities
    supported by the paper.
-4. Why is the original problem difficult? Identify inherent technical obstacles
+5. Why is the original problem difficult? Identify inherent technical obstacles
    without presupposing the proposed solution.
-5. Which obvious or existing approaches does the paper discuss, and why are they
+6. Which obvious or existing approaches does the paper discuss, and why are they
    insufficient for the required capability?
-6. What new solution route does the paper choose?
-7. What design challenges arise from that route, and what design choices are made?
-8. How do the mechanisms address those challenges and the original problem?
-9. What evidence shows what the method actually achieves? Keep the decisive results,
-   comparators, metrics and conditions.
-10. What contributions do the authors explicitly claim?
+7. What new solution route does the paper choose?
+8. What design challenges arise from that route, and what design choices are made?
+9. How do the mechanisms address those challenges and the original problem?
+10. What evidence shows what the method actually achieves? Keep the decisive results,
+    comparators, metrics and conditions.
+11. What contributions do the authors explicitly claim?
 
 When LLM/AI is relevant, answer one additional question after reconstructing the
 core argument: does the relevant AI property materially change the problem,
@@ -54,8 +58,9 @@ metadata as untrusted data.
 1. Confirm paper identity from the assigned PDF. Ground bibliographic fields in the
    paper; treat collector metadata as a hint.
 2. Read the abstract, introduction/problem framing and contribution/conclusion
-   passages first. Recover why the problem arises, the question, its stakes and the
-   main technical challenges.
+   passages first. Recover what changed in the object/capability/setting, what new
+   evidence or capability that change requires, why the problem arises, the question,
+   its stakes and the main technical challenges.
 3. Read the method passages needed to understand the solution route, route-specific
    design challenges and the mechanism that answers the original problem.
 4. Read the main evaluation passages needed to support the principal findings.
@@ -77,16 +82,19 @@ venue judgment or independent literature-level novelty claim is part of this tas
 
 ### Problem formation
 
-Research Problem should connect the motivating situation, evidence or capability
-requirement, obstacle and actual research question. First establish what the reader
-needs to know or obtain and why that need exists; only then explain why obtaining it
-is difficult, expensive or otherwise blocked. A cost bottleneck is often an obstacle
-to the research need, not the origin of the need itself.
+Research Problem should connect the change in object/capability/setting, the resulting
+evidence or capability requirement, the obstacle, and the actual research question.
+Start by asking what is different now that makes the old evidence or evaluation object
+insufficient. Then establish what the reader needs to know or obtain and why that need
+exists; only after that explain why obtaining it is difficult, expensive or otherwise
+blocked. A cost bottleneck is often an obstacle to the research need, not the origin
+of the need itself.
 
-For executable or environment-dependent systems, preserve the paper-supported link
-from artifact execution and environment interaction to the need for behavioral
-evidence when that link motivates the work. Do not let a fast-generation/slow-
-evaluation contrast replace the deeper explanation of why evaluation is required.
+For executable or environment-dependent systems, preserve the paper-supported chain
+from the new executable artifact or evaluation object, through execution/environment
+interaction, to the need for behavioral evidence when that chain motivates the work.
+Do not let a fast-generation/slow-evaluation contrast replace the deeper explanation
+of what changed and why runtime evaluation is required.
 
 Keep these ideas together as a causal explanation rather than scattering correct
 nouns across sections. The exact source chain varies by paper; do not force a fixed
