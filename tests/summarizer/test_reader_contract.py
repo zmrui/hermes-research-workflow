@@ -1,6 +1,4 @@
-import json
 from pathlib import Path
-from types import SimpleNamespace
 import unittest
 import test_explicit_revision as fixture
 
@@ -11,7 +9,7 @@ class ReaderContractTests(unittest.TestCase):
         self.fixture.setUp()
         self.addCleanup(self.fixture.tearDown)
 
-    def test_prepared_reader_preserves_identity_and_concise_required_structure(self):
+    def test_prepared_reader_preserves_identity_and_delegates_research_logic(self):
         h = fixture.h
         args = self.fixture.args
         job = h.revision_state.prepare(h, args)
@@ -19,9 +17,11 @@ class ReaderContractTests(unittest.TestCase):
         self.assertEqual(packet['output_schema']['properties']['source_pdf']['const'], job['source_pdf'])
         self.assertEqual(packet['output_schema']['properties']['source_sha256']['const'], job['source_sha256'])
         self.assertIn(job['extracted_text_path'], packet['context'])
-        self.assertIn('Structural Novelty Analysis remains REQUIRED', packet['context'])
-        self.assertIn('separate argument maps and review notes are optional', packet['context'])
-        self.assertIn('Do not re-extract usable text', packet['context'])
+        self.assertIn('research reasoning in SKILL.md is the authoritative task logic', packet['context'])
+        self.assertIn('primary reasoning chain continuously', packet['context'])
+        self.assertIn('Conditional claim-verification references are consulted only', packet['context'])
+        self.assertNotIn('prior focus/conditions', packet['context'])
+        self.assertNotIn('seven core questions', packet['context'])
         self.assertEqual(job['schema_version'], '3')
         h.validate_summary(fixture.summary(job, 'SUMMARIZED', 'concise fixture'), job, 'SUMMARIZED')
 
