@@ -2,6 +2,9 @@ agent:
   reasoning_effort: medium
   service_tier: fast
 delegation:
+  # Parent Sol session remains coordinator; leaf paper readers use Terra.
+  # Provider and credentials inherit from the parent because only model is overridden.
+  model: gpt-5.6-terra
   max_concurrent_children: 5
   max_spawn_depth: 1
   orchestrator_enabled: false
