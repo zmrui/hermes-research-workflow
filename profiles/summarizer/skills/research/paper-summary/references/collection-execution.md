@@ -7,8 +7,14 @@ every helper invocation includes `--workspace "$TASK_ROOT"` before its subcomman
 One coordinator owns each task root and overlapping output scope. Independent
 collections with distinct roots and disjoint outputs may run concurrently.
 Default concurrency is three readers; raise only on explicit instruction, up to
-five. Count live readers across waves. Children inherit model/provider and may
+five. Count live readers across waves. The parent remains the coordinator model;
+delegated readers use the configured delegation model while inheriting the parent
+provider/credentials unless separately configured. Readers are leaf agents and may
 not spawn children. A single paper may use the direct reader workflow.
+
+Read coordinator-contract.md before running a collection. The coordinator owns the
+control plane only; reader drafts are content-plane outputs and are preserved unless
+a new reader repair produces replacement text.
 
 Before dispatch, persist the finite canonical source-path inventory, task root,
 output directories, authorizing user request, ACTIVE run status and any explicit
@@ -51,7 +57,7 @@ resolution; never use active_wave as a substitute for an old event's identity.
 
 | Event and run state | Action |
 | --- | --- |
-| Fresh completion, ACTIVE | Validate identity, inspect draft, focused review, commit once; continue authorized pending work. |
+| Fresh completion, ACTIVE | Validate identity/schema/status; publish the reader draft as produced, or route a material blocker to a reader repair; continue authorized pending work. |
 | Duplicate completion, ACTIVE | Reconcile receipt; no duplicate review, commit or reader. Return to the active run and continue pending work. |
 | Old-batch event while another wave runs | Handle only its recorded assignments, then return to the live wave; never dispatch a second copy. |
 | Completion while PAUSED/explicitly stopped | Preserve results; no commit or next-wave dispatch until resumed. |
@@ -72,27 +78,30 @@ in-progress status. Do not poll transcripts/drafts or build sleep loops. On deli
 resume this event-and-run workflow. Never call the collection finished while its
 authorized pending inventory remains.
 
-## Focused acceptance and publication
+## Preservation-first acceptance and publication
 
-Verify prepared identity/source hash and inspect the actual draft. Use its evidence
-locators to check core Problem/challenges, the mechanism-to-challenge link, principal
-findings/contributions and Structural Novelty Analysis. Revisit source motivation
-for a material omitted challenge. Check retained key numbers with their conditions.
-Inspect a figure/table or appendix only for a concrete unresolved claim; no second
-full-paper audit, blanket appendix coverage or independent recalculation by default.
+Verify prepared identity/source hash, assigned draft path, schema and status. Run the
+deterministic summary validator. If these checks pass and no material blocker is
+already known, publish the reader draft as-is. The coordinator does not perform a
+second editorial or source-review pass merely because it is a stronger model.
 
-Correctness and completeness are two questions in one focused pass, not separate
-rereads. Fix only affected passages. The final quality gate removes redundant audit
-prose while preserving technical scope and causal links. Retain the three required
-review objects for revision publication, using concise evidence-grounded notes.
-Do not write passed gates before inspecting evidence, and do not confuse schema
-validation with factual verification. Save review hash and status after any edits.
+Do not rewrite, polish, condense, expand or add caveats, limitations or qualifiers to
+a reader draft. Do not search for hypothetical misunderstandings or reviewer
+objections. If an actual blocker requires source inspection, inspect only the bounded
+passage needed to determine whether a repair is necessary. If substantive repair is
+needed, delegate that exact repair to the configured reader model with the current
+draft and an instruction to preserve unaffected text. The coordinator never supplies
+the replacement prose itself.
 
-Commit serially through the helper, read back the selected manifest record and
-verify saved output/hash. Save each receipt immediately; do not wait for the entire
-wave before recording successful commits. Reconcile the wave and dispatch the next
-pending wave under the same authorization, without requesting another “continue”.
-Only a user-specified pilot gate, actual pause or real blocker stops progression.
+For explicit revisions, retain the three required review objects for compatibility.
+They attest publication eligibility of the reader-owned revision and do not authorize
+coordinator content edits.
+
+Commit serially through the helper, read back the selected manifest record and verify
+saved output/hash. Save each receipt immediately; do not wait for the entire wave
+before recording successful commits. Reconcile the wave and dispatch the next pending
+wave under the same authorization, without requesting another “continue”. Only a
+user-specified pilot gate, actual pause or real blocker stops progression.
 
 If a wrapper fails after the helper has published, inspect its saved receipt and
 read back the exact manifest target before retrying. Separate publication success
