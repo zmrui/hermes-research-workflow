@@ -115,8 +115,9 @@ to force revision. See explicit-revisions.md for transactional publication and
 Join the frozen inventory to the current manifest by canonical source path, not a
 directory glob or collection field assumed to exist. Assert unique paths, exactly
 one status per selected path, and status counts summing to the inventory size.
-Verify source/current-summary hashes and the required schema 2 structure, including
-all seven structural subsections and one allowed Classification. For revisions,
+Verify source/current-summary hashes and the assigned schema structure (schema 3 for new jobs), including
+the concise LLM/AI role explanation and one allowed Classification (legacy
+seven-subsection drafts remain accepted). For revisions,
 also verify retained old bytes and referenced history hashes. Count PDF paths and
 distinct source hashes separately; report SUMMARIZED separately from source-limited
 PARTIAL, even when both are settled for the run. These are mechanical publication

@@ -14,7 +14,12 @@ import sys
 import tempfile
 import revision_state
 
-SCHEMA = "2"
+SCHEMA = "3"
+SUPPORTED_SCHEMAS = {"2", "3"}
+ARGUMENT_HEADINGS = {
+    "Problem": ("Research Problem", "Research Significance", "Technical Challenges"),
+    "Approach": ("Existing Approaches and Their Limitations", "Proposed Method", "How the Method Addresses the Challenges"),
+}
 HEADINGS = (
     "Background", "Problem", "Approach", "Main Findings",
     "Author-Stated Research Contributions", "Other Notable Contributions",
@@ -125,11 +130,11 @@ def job_for(pdf):
 def completed(job, old):
     if not old or old.get("status") != "SUMMARIZED":
         return False
-    if not job["source_sha256"] or any(old.get(k) != job[k] for k in (
-            "source_sha256", "schema_version")):
+    # A new output template alone does not invalidate a committed summary.
+    # Explicit revisions, not ordinary prepare, upgrade unchanged completed work.
+    if not job["source_sha256"] or old.get("source_sha256") != job["source_sha256"]:
         return False
-    if old.get("summary_path") != job["summary_path"] and not (
-            old.get("revision_run") and old.get("canonical_summary_path") == job["summary_path"]):
+    if old.get("source_pdf") != job["source_pdf"]:
         return False
     output = Path(old["summary_path"])
     return output.is_file() and digest(output) == old.get("summary_sha256")
@@ -167,7 +172,7 @@ def prepare(args):
     job = job_for(args.pdf)
     old = read_state(args.workspace).get(job["source_pdf"])
     if completed(job, old):
-        return {**job, "status": "SKIPPED"}
+        return {**old, "status": "SKIPPED"}
     if old and any(old.get(k) != job[k] for k in ("source_sha256", "schema_version")):
         previous = list(old.get("previous_versions", []))
         previous.append({k: old.get(k) for k in (
@@ -230,7 +235,7 @@ def reader_task(args):
            else read_state(args.workspace).get(current["source_pdf"]))
     if not job or job.get("status") != "PENDING" or "pdf_pages" not in job:
         raise ValueError("Coordinator must prepare this PDF before creating a reader task")
-    if job.get("schema_version") != SCHEMA:
+    if job.get("schema_version") not in SUPPORTED_SCHEMAS:
         raise ValueError("Summary schema changed since prepare; prepare again under the current schema")
     if current["source_sha256"] != job["source_sha256"]:
         raise ValueError("PDF changed since prepare; prepare the new version before delegation")
@@ -249,21 +254,37 @@ def reader_task(args):
         f"Read the Reader workflow in {skill / 'SKILL.md'}, "
         f"{skill / 'references/summary-format.md'} and "
         f"{skill / 'references/structural-analysis.md'}. Skip coordinator references.\n"
-        "Answer the core questions: problem; technical challenges; explicitly stated "
+        "Answer the seven core questions: problem and its motivation; paper-supported "
+        "importance/consequences; technical challenges; explicitly stated "
         "limitations of obvious/existing approaches and their reasons; proposed method; "
         "how its mechanism addresses those challenges; principal findings/contributions. "
         "Preserve essential scope and distinguish rationale from measured support.\n"
-        "Structural Novelty Analysis remains REQUIRED with all seven schema 2 subsections "
-        "and evidence-based Remove-LLM classification. Reuse the core evidence; keep it "
-        "concise rather than making a second full-paper investigation.\n"
+        "Keep the source-supported motivation chain connected in Research Problem: "
+        "prior focus/conditions → need → obstacle → question. Check omitted links, "
+        "not just topic presence; do not invent links or require all four stages. "
+        "Keep explanatory contrasts and essential scope; remove hypothetical defensive "
+        "exclusions and define the actual object positively. Do not ban negation. "
+        "Put motivation with the question in Research Problem. Research Significance "
+        "explains only supported importance/stakes, not repeated motivation or guessed benefits. "
+        "Technical Challenges covers the original problem without presupposing the solution. "
+        "In Proposed Method, introduce the solution route before its design challenges "
+        "and design choices; explain supported choice rationales in How the Method "
+        "Addresses the Challenges. Check concept order; do not invent design obstacles, "
+        "alternatives or rationales, or require extra headings.\n"
+        "Structural Novelty Analysis remains REQUIRED: for schema 3 write one concise "
+        "LLM/AI role paragraph with decisive reasoning/evidence and one Classification "
+        "line, no subsections or repetition of Problem/Approach. Schema 2 retains "
+        "its seven subsections. Reuse core evidence without another investigation.\n"
         "Use the prepared extraction first. Read core introduction/motivation, method, "
         "evaluation and concluding contributions. Inspect a figure/table/appendix only "
         "to resolve a specific gap affecting a core answer or structural interpretation. "
         "Do not re-extract usable text, read every appendix, or audit every plotted result. "
         "Stop expanding reading once core answers are supported; missing peripheral "
         "coverage alone is not PARTIAL.\n"
-        "Check core correctness and challenge/method-motivation omissions once. Keep "
+        "Check core correctness and omissions of research motivation, challenges and method motivation once. Keep "
         "physical PDF-page locators and conditions for principal numerical findings. "
+        "No subsection word counts. If the authors do not explain motivation or a "
+        "limitation, state that briefly; do not guess or judge research value. "
         "Do not invent baselines, results, causal proof or contribution claims. Write "
         "precisely instead of adding defensive disclaimers. Inline evidence or concise "
         "coverage_notes suffice; separate argument maps and review notes are optional.\n"
@@ -272,7 +293,8 @@ def reader_task(args):
         "source repair, configuration changes, state helpers or further delegation.\n"
         f"Write only assigned draft_path and scratch {scratch}. "
         "Never edit final summaries, manifests, source PDFs or collector files. "
-        "Write the deterministic schema 2 summary as SUMMARIZED or PARTIAL. "
+        f"Write schema {job['schema_version']} as SUMMARIZED or PARTIAL; "
+        "use the six Problem/Approach subheadings for schema 3. "
         "PARTIAL names missing essential evidence; an unsupported structural chain "
         "can be Unclear without PARTIAL. FAILED means the source is unusable, "
         "not merely an interrupted task.\n"
@@ -286,7 +308,7 @@ def reader_task(args):
     if getattr(args, "revision_run", None):
         context += ("\nEXPLICIT REVISION: old summary is input data, not authority. "
                     "Read the old summary at " + job["base_record"]["summary_path"] +
-                    ". Use focused core-evidence reading for schema 1 upgrades; prefer local edits for schema 2. "
+                    ". Use focused core-evidence reading for schema 1 upgrades; preserve valid content when upgrading schema 2 to 3 or revising schema 3. "
                     "Preserve true PARTIAL coverage limits. Chinese narrative, exact English headings. "
                     "Never write old/final summaries or state; only assigned draft/scratch. "
                     "Redact credentials as [REDACTED]. No online search.\n")
@@ -313,7 +335,7 @@ def validate_summary(text, job, status):
         "### Introduction", "### Conclusion",
         f"Source PDF: {job['source_pdf']}", f"Source SHA256: {job['source_sha256']}",
         f"Paper ID: {job['paper_id']}", f"PDF pages: {job['pdf_pages']}",
-        f"Summary status: {status}", f"Schema version: {SCHEMA}",
+        f"Summary status: {status}", f"Schema version: {job['schema_version']}",
     )
     for item in required:
         if item not in text.splitlines():
@@ -325,13 +347,28 @@ def validate_summary(text, job, status):
         section = text.split("## " + name + "\n", 1)[1].split("\n## ", 1)[0]
         if not section.strip():
             raise ValueError(f"Empty section: {name}")
+    if job.get("schema_version") == "3":
+        for parent, headings in ARGUMENT_HEADINGS.items():
+            body = text.split("## " + parent + "\n", 1)[1].split("\n## ", 1)[0]
+            parts = re.split(r"^### (.+)\n", body, flags=re.M)
+            actual = parts[1::2]
+            # Earlier schema 3 drafts remain valid after this wording refinement.
+            if parent == "Problem":
+                actual = ["Research Significance" if name == "Research Motivation and Significance"
+                          else name for name in actual]
+            if actual != list(headings):
+                raise ValueError(f"{parent} requires its three ordered subsections")
+            if any(not part.strip() for part in parts[2::2]):
+                raise ValueError(f"Empty {parent} subsection; state an evidence gap instead of guessing")
     structural = text.split("## Structural Novelty Analysis\n", 1)[1].split("\n## ", 1)[0]
     sections = re.split(r"^### (.+)\n", structural, flags=re.M)
-    if sections[1::2] != list(STRUCTURAL_HEADINGS):
-        raise ValueError("Structural analysis requires the seven ordered subsections")
-    if any(not body.strip() for body in sections[2::2]):
-        raise ValueError("Empty structural analysis subsection")
-    counterfactual = sections[-1]
+    compact = job.get("schema_version") == "3" and not sections[1::2]
+    if not compact:
+        if sections[1::2] != list(STRUCTURAL_HEADINGS):
+            raise ValueError("Legacy structural analysis requires the seven ordered subsections")
+        if any(not body.strip() for body in sections[2::2]):
+            raise ValueError("Empty structural analysis subsection")
+    counterfactual = structural if compact else sections[-1]
     labels = re.findall(r"^Classification:[ \t]*(.*)$", structural, re.M)
     if len(labels) != 1 or labels[0].strip() not in CLASSIFICATIONS:
         raise ValueError("Structural analysis requires exactly one valid Classification")
@@ -349,7 +386,7 @@ def commit(args):
     job = read_state(args.workspace).get(current["source_pdf"])
     if not job or job.get("status") not in ("PENDING", "PARTIAL") or "pdf_pages" not in job:
         raise ValueError("Prepare and read this PDF before committing")
-    if job.get("schema_version") != SCHEMA:
+    if job.get("schema_version") not in SUPPORTED_SCHEMAS:
         raise ValueError("Summary schema changed since prepare; prepare again under the current schema")
     if current["source_sha256"] != job["source_sha256"]:
         raise ValueError("PDF changed since prepare; read the new version before committing")

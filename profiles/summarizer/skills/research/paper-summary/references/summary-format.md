@@ -1,4 +1,4 @@
-# Summary format, schema 2 (unchanged)
+# Summary format, schema 3
 
 One Markdown file per prepared paper. Use these exact headings and metadata.
 Chinese requests use Chinese narrative, retaining English keys/headings and literal
@@ -22,23 +22,88 @@ Source PDF: <absolute prepared source path>
 Source SHA256: <prepared hash>
 PDF pages: <physical page count>
 Summary status: SUMMARIZED or PARTIAL
-Schema version: 2
+Schema version: 3
 ```
 
 ## Background
-Brief context necessary to understand the research question. Avoid a broad survey.
+Brief field context needed to understand the paper. Keep the research motivation
+in Problem rather than substituting generic context or a defensive disclaimer for it.
 
 ## Problem
-Answer what is being solved, why it is difficult, and why obvious/existing methods
-are insufficient **when the paper explains this**. Preserve property → obstacle →
-affected method/reason → needed capability. Keep stage/workload scope. No invented
-failed baseline or generic “large and difficult” replacement for a causal argument.
+Use these three exact subsections in order. Distinguish the research question from
+its operational metric or optimization formulation.
+
+### Research Problem
+What is being studied or solved, and what motivates this question? Preserve the
+paper's motivating situation, unmet need or scientific gap, then its research
+object, goal and necessary scope. Connect motivation to the question before its
+operational formulation; do not reduce this subsection to an optimization target.
+Preserve the connected motivation chain established by the source: prior focus or
+conditions → emerging need → obstacle → research question. Keep its explanatory
+links together in Research Problem; related nouns scattered across headings are
+not sufficient. A brief recap of context is allowed when needed for continuity.
+This is a reading/checking pattern, not four mandatory slots: retain only links
+the authors establish, and do not invent a historical shift or causal bridge.
+
+### Research Significance
+Why does addressing this problem matter, according to the paper? Explain the
+supported consequences or stakes: what capability, scientific understanding or
+practical outcome depends on resolving it, or what is lost if it remains unresolved.
+Do not repeat the problem's origin, goal, cost breakdown or method description.
+Importance is not novelty or venue prestige. Do not independently judge value,
+invoke field popularity, or invent benefits. If significance is not explained,
+say so briefly rather than inferring it merely from a stated gap.
+
+New outputs use Research Significance. The previous schema 3 heading Research
+Motivation and Significance remains accepted for existing/prepared drafts; this
+wording refinement alone does not invalidate completed work.
+
+### Technical Challenges
+Why is the original research problem difficult, without presupposing the proposed
+solution? Preserve problem property → technical obstacle and its consequences.
+Retain essential stage/workload scope and expensive feedback. Do not compress a
+causal explanation into “large and difficult.” Obstacles introduced by choosing a
+particular solution route are design challenges; explain them with that route in
+Proposed Method, not as inherent difficulties every solution must face.
 
 ## Approach
-Describe the core method and explicitly connect its mechanisms to the challenges.
-Explain why it is expected to work, distinguishing author rationale from reported
-support or concise reconstruction. No invented guarantee or mechanism-level proof.
-Implementation details belong only when needed to understand that connection.
+Use these three exact subsections in order. Connect the method to Problem without
+repeating the full challenge description in each subsection.
+
+### Existing Approaches and Their Limitations
+Which obvious or existing approaches does the paper discuss, and why are they
+insufficient? Preserve affected approach → reason → required capability, including
+the precise stage/objective of the limitation. Never invent a failed baseline.
+
+### Proposed Method
+Describe the authors' core idea, main components and how they operate. Introduce
+the solution route before its design challenges: obstacles to realizing that route.
+Then describe the design choices: mechanisms the authors select to address them.
+Use dependency order rather than blindly following the paper's section order.
+A challenge requiring an unexplained method-specific concept usually belongs here,
+after that concept is introduced. No additional fixed subheadings are required.
+
+### How the Method Addresses the Challenges
+Explain how the mechanisms address the preceding obstacles and limitations.
+Distinguish author rationale, reported supporting evidence and concise labeled
+reconstruction. Explain the paper-supported rationale for the design choices and
+how resolving design challenges serves the original problem. Do not repeat the
+whole method. Do not invent a guarantee, proof or ablation.
+
+Technical challenges, design challenges and design choices need not all be present.
+Do not invent alternatives, design obstacles or selection rationales. An unexplained
+choice may simply be described; note missing rationale only when it affects a core
+answer. Ordinary implementation details are not automatically summary-worthy choices.
+
+There are no subsection word counts or mandatory numbers of claims. When the
+paper does not explain a motivation, limitation or mechanism link, say so briefly;
+do not guess merely to fill a heading. Each argument has one main location;
+short connections suffice elsewhere. Prefer precise claims to appended disclaimers.
+Retain a contrast or negative statement when it explains a need, an approach's
+failure, a mechanism or an essential boundary. Otherwise describe the object or
+method positively and omit hypothetical exclusions. Judge the statement's role,
+not its keywords: negation is not forbidden. Narrow an overbroad claim itself;
+append a caveat only when rewriting cannot preserve a material distinction.
 
 ## Main Findings
 Select the principal findings and decisive exceptions. For retained numbers include
@@ -71,24 +136,15 @@ only source conflicts/coverage issues that change a core answer. Routine validat
 hash checks and reading logs stay out of the final prose.
 
 ## Structural Novelty Analysis
-Required for every paper; follow structural-analysis.md. Reuse the evidence above,
-keep each subsection concise, and do not restate the full Problem and Approach.
-Keep these seven exact subsection headings with meaningful text or an evidence gap:
+Required, but now only a concise LLM/AI role assessment: one paragraph explaining
+its role and the decisive reason for the classification, with a compact source
+locator, followed by exactly one `Classification:` line. No subsection headings or
+word count. Reuse prior evidence; do not repeat Problem or Approach. Follow
+structural-analysis.md for the four labels and attribution rules.
 
-### Underlying Problem
-### LLM/AI-Specific Structural Property
-### Broken or Weakened Prior Assumption
-### Resulting Research Problem
-### Why Existing Approaches Are Insufficient
-### New Mechanism or Design Change
-### Remove-LLM Counterfactual
-
-In the last subsection explain what remains/changes and include exactly one line:
-`Classification: LLM-structural`, `Classification: LLM-amplified`,
-`Classification: LLM-instantiated`, or `Classification: Unclear`.
-
-Keep short evidence-supported explanations, not empty boilerplate. Unknown links
-are stated once rather than triggering an open-ended search. There is no mandatory
-word count: spend words on causal links, essential conditions and principal evidence.
-Schema remains 2; the streamlined reading policy does not itself invalidate old
-summaries or authorize a bulk rewrite. Explicit requested revisions use the helper.
+Keep the top-level heading for compatibility. Earlier schema 3 long-form drafts
+remain accepted; already prepared schema 2 jobs retain their seven subsections.
+New summaries use schema 3. Existing schema 1/2 summaries remain readable and
+unchanged completed sources remain skipped. Only explicit requested revisions
+upgrade them through the existing helper; preserve valid content and coverage limits.
+Already prepared schema 2 jobs may finish under their assigned schema.

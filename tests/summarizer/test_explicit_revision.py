@@ -35,9 +35,12 @@ def pdf_bytes():
 def summary(job, status, label):
     lines = ['# Paper Summary']
     lines += [f'{k}: {label}' for k in ('Title', 'Authors', 'Year', 'Venue', 'DOI', 'arXiv')]
-    lines += [f"Paper ID: {job['paper_id']}", f"Source PDF: {job['source_pdf']}", f"Source SHA256: {job['source_sha256']}", f"PDF pages: {job['pdf_pages']}", f'Summary status: {status}', 'Schema version: 2']
+    lines += [f"Paper ID: {job['paper_id']}", f"Source PDF: {job['source_pdf']}", f"Source SHA256: {job['source_sha256']}", f"PDF pages: {job['pdf_pages']}", f'Summary status: {status}', f"Schema version: {job['schema_version']}"]
     for heading in h.HEADINGS:
         lines += ['', '## ' + heading, label]
+        if job['schema_version'] == '3' and heading in h.ARGUMENT_HEADINGS:
+            for sub in h.ARGUMENT_HEADINGS[heading]:
+                lines += ['### ' + sub, label]
         if heading == 'Author-Stated Research Contributions':
             lines += ['### Introduction', label, '### Conclusion', label]
         if heading == 'Structural Novelty Analysis':

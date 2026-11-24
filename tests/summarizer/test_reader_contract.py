@@ -22,7 +22,7 @@ class ReaderContractTests(unittest.TestCase):
         self.assertIn('Structural Novelty Analysis remains REQUIRED', packet['context'])
         self.assertIn('separate argument maps and review notes are optional', packet['context'])
         self.assertIn('Do not re-extract usable text', packet['context'])
-        self.assertEqual(job['schema_version'], '2')
+        self.assertEqual(job['schema_version'], '3')
         h.validate_summary(fixture.summary(job, 'SUMMARIZED', 'concise fixture'), job, 'SUMMARIZED')
 
     def test_structural_analysis_is_still_validated(self):
@@ -36,3 +36,55 @@ class ReaderContractTests(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 h.validate_summary(modified, job, 'SUMMARIZED')
+
+    def test_schema3_argument_sections_are_required_and_scoped(self):
+        h = fixture.h
+        job = h.revision_state.prepare(h, self.fixture.args)
+        text = fixture.summary(job, 'SUMMARIZED', 'fixture')
+        for parent, headings in h.ARGUMENT_HEADINGS.items():
+            for heading in headings:
+                with self.assertRaises(ValueError):
+                    h.validate_summary(text.replace('### ' + heading, '### Missing'), job, 'SUMMARIZED')
+        misplaced = text.replace('### Technical Challenges', '### Proposed Method', 1)
+        with self.assertRaises(ValueError):
+            h.validate_summary(misplaced, job, 'SUMMARIZED')
+
+    def test_legacy_completed_summary_is_skipped_without_schema_upgrade(self):
+        h = fixture.h
+        job = h.job_for(self.fixture.pdf)
+        old = dict(self.fixture.old)
+        for schema in ('1', '2'):
+            old['schema_version'] = schema
+            self.assertTrue(h.completed(job, old))
+            h.save_record(self.fixture.workspace, old)
+            skipped = h.prepare(self.fixture.args)
+            self.assertEqual(skipped['status'], 'SKIPPED')
+            self.assertEqual(skipped['schema_version'], schema)
+            self.assertEqual(skipped['summary_path'], old['summary_path'])
+        old['source_sha256'] = 'changed'
+        self.assertFalse(h.completed(job, old))
+
+    def test_prepared_schema2_draft_remains_valid(self):
+        h = fixture.h
+        job = dict(self.fixture.old, schema_version='2')
+        h.validate_summary(fixture.summary(job, 'SUMMARIZED', 'legacy'), job, 'SUMMARIZED')
+
+    def test_earlier_schema3_motivation_heading_remains_compatible(self):
+        h = fixture.h
+        job = h.revision_state.prepare(h, self.fixture.args)
+        text = fixture.summary(job, 'SUMMARIZED', 'fixture')
+        h.validate_summary(text.replace('### Research Significance',
+            '### Research Motivation and Significance'), job, 'SUMMARIZED')
+
+    def test_compact_ai_role_requires_reasoning_and_single_valid_label(self):
+        h = fixture.h
+        job = h.revision_state.prepare(h, self.fixture.args)
+        prefix = fixture.summary(job, 'SUMMARIZED', 'fixture').split(
+            '## Structural Novelty Analysis')[0] + '## Structural Novelty Analysis\n'
+        h.validate_summary(prefix + 'AI generates candidates; evaluation cost dominates (p. 1).\n'
+            'Classification: LLM-amplified\n', job, 'SUMMARIZED')
+        for body in ('Classification: Unclear\n', 'Role explanation only.\n',
+                     'Explanation.\nClassification: Good\n',
+                     'Explanation.\nClassification: Unclear\nClassification: LLM-amplified\n'):
+            with self.assertRaises(ValueError):
+                h.validate_summary(prefix + body, job, 'SUMMARIZED')

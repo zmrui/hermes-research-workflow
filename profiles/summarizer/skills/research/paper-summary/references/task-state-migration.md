@@ -92,7 +92,7 @@ than accepting them merely because the source hash is shared.
 - Check old-schema skip eligibility using actual frozen old-schema job descriptors,
   and report the latest helper target-schema plan separately. An unchanged schema1
   SUMMARIZED record can retain its original skip predicate while correctly needing
-  schema2 upgrade. Do not alter schemas or hashes to manufacture skips.
+  schema upgrade. Do not alter schemas or hashes to manufacture skips.
 
 Check the reader's actual process arguments, mount mapping and manifest/history
 lookup. A local commit does not establish reader visibility while the service

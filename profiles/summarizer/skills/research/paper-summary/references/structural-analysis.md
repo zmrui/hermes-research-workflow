@@ -1,52 +1,33 @@
-# Required paper-local Structural Novelty Analysis
+# Concise LLM/AI role assessment
 
-Use only the assigned paper. Reuse evidence already collected for the core questions;
-follow up only when an unresolved passage would change the causal interpretation.
-Do not perform a second full reading, literature search or novelty/value judgment.
-One concise paragraph per subsection normally suffices; no fixed minimum length.
+Keep the existing `## Structural Novelty Analysis` heading for compatibility.
+For new schema 3 outputs, write one concise paragraph and one Classification line,
+with no subsections or fixed word count. Reuse the paper evidence already read.
 
-Reconstruct: AI/workload property → structural change → weakened assumption →
-technical problem → insufficient mechanism → proposed response. Distinguish explicit
-author statements, reported findings and labeled summarizer reconstruction. Preserve
-scope, and state unsupported links rather than inventing them. Use existing evidence
-locators, not a second provenance system.
+Explain only what role LLM/AI plays (e.g. generator, workload, evaluator or mechanism),
+and whether removing the relevant technical property would materially change the
+problem/mechanism or mainly its scale or operating regime. State the analysis level
+when needed to avoid confusing a replaceable generator with an AI-dependent mechanism.
+Give the decisive reason and a compact section/page locator. Do not repeat the
+Problem, challenges, prior methods or full method description. This is a short
+paper-local judgment, not another causal-chain reconstruction or literature review.
 
-1. **Underlying Problem.** What technical problem remains without AI terminology
-   (scheduling, search, evaluation, state management, etc.)? A pre-existing general
-   problem does not diminish a paper's contribution.
-2. **LLM/AI-Specific Structural Property.** What technically consequential workload
-   property does this paper identify? Popularity or “large models” alone is not
-   enough. Derive the property from the paper, not a serving-specific checklist.
-3. **Broken or Weakened Prior Assumption.** State the prior assumption, change and
-   consequence where supported. Label a reconstructed assumption as interpretation;
-   if the paper does not establish one, say so.
-4. **Resulting Research Problem.** Explain how that change creates, amplifies or
-   re-instantiates the underlying problem. Preserve the causal link, not just nouns.
-5. **Why Existing Approaches Are Insufficient.** Separate a mechanistic omission
-   from measured underperformance and unsupported author assertion. Poor benchmark
-   results alone do not establish structural insufficiency. Refer briefly to the
-   relevant core-summary argument rather than duplicating it.
-6. **New Mechanism or Design Change.** Identify what actually changes: abstraction,
-   architecture, state, coordination, feedback, formulation, objective, heuristic,
-   solver or tuning. Explain its relation to the identified challenge.
-7. **Remove-LLM Counterfactual.** Remove the technical property, not the literal word
-   LLM. Explain what stays fixed and what changes, then classify with reasoning:
-   - **LLM-structural:** formulation, constraints, interactions or required mechanism
-     materially depend on the property. This does not assert historical uniqueness.
-   - **LLM-amplified:** an existing problem's scale, dominance, operating assumptions
-     or coupling changes enough to motivate a materially different mechanism. This
-     is not a lesser research category.
-   - **LLM-instantiated:** paper-local evidence supports largely unchanged assumptions,
-     formulation and mechanism applied to AI. Do not infer this from the general
-     problem having existed before or merely from missing evidence.
-   - **Unclear:** insufficient paper-local support to distinguish the categories,
-     including when the counterfactual is inapplicable. Name the missing link.
+Use exactly one classification:
+- LLM-structural: the formulation, constraints, interactions or mechanism materially
+  depend on the identified AI/workload property.
+- LLM-amplified: an existing problem's scale, dominance or coupling changes enough
+  to motivate a materially different mechanism.
+- LLM-instantiated: the paper supports largely unchanged assumptions, formulation
+  and mechanism applied to an AI workload.
+- Unclear: evidence is insufficient or the counterfactual is inapplicable; name the
+  decisive gap briefly. Missing evidence alone does not imply LLM-instantiated.
 
-A supported mechanism-level reconstruction does not require an experiment replacing
-LLMs, proof of AI-exclusive history or failure of every conventional method. Conversely,
-architectural replaceability does not prove equal performance. Do not equate a
-whole-system gain with causal ablation. Unclear is a valid result, not a reason to
-keep investigating peripheral material. It does not by itself make coverage PARTIAL.
+Format: `Classification: <one of the above>`.
+Distinguish author claims from concise summarizer interpretation where needed.
+Do not infer historical novelty, quality or importance. Do not assume a replaceable
+LLM implies equal performance, or that a general problem predating AI rules out
+LLM-amplified. Preserve only material uncertainty; avoid defensive disclaimers.
+No extra search, exhaustive reading, new provenance system or separate analysis agent.
 
-The classification assesses the paper's established causal chain; it never establishes
-“first work”, literature-level novelty, importance, quality or publishability.
+Already prepared schema 2 jobs retain their seven-subsection format. Earlier schema
+3 seven-subsection drafts remain accepted, but new schema 3 drafts use the short form.

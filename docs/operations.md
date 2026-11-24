@@ -9,7 +9,13 @@ For future updates: inspect git status, test, wait for affected readers to settl
 update code, reload instructions, then rebuild the browser only if its code changed.
 The active-run contract remains authoritative; instruction reload is not automatic
 permission to resume a paused run. Duplicate completion events do not cancel ACTIVE
-runs. Required Structural Novelty Analysis and schema 2 remain intact.
+runs. New jobs use schema 3 with three Problem and three Approach subsections; required
+Structural Novelty Analysis remains intact. No subsection word counts apply.
+Missing author explanations remain explicit evidence gaps, not inferred motivation
+or limitations. Unchanged completed summaries retain their schema and are skipped;
+request an explicit revision to upgrade them. Already prepared schema 2 jobs can
+finish under their assigned schema. Reload paper-summary and regenerate unassigned
+reader packets for new work; do not change packets used by active readers.
 
 The browser reads task-local manifests plus the legacy fallback, never writes
 collector/summarizer state, and stores user annotations separately by source SHA256.
