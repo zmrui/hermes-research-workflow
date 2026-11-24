@@ -29,3 +29,21 @@ publication. Never use `git clean -fdx` on a live installation containing local 
 Hermes currently logs an outside-skills-directory warning for these explicit
 repository symlinks. Actual catalog discovery and skill_view were verified; no
 security gate was disabled. Review the link targets if this warning changes.
+
+
+## Coordinator/reader model split
+
+The summarizer is intentionally split into a Sol control plane and Terra content
+plane. Keep the live summarizer profile's main model on its chosen Sol model and set
+`delegation.model: gpt-5.6-terra` so leaf paper readers use Terra while inheriting
+the parent's provider and credentials.
+
+The repository installer does not overwrite live config.yaml. Apply this setting
+manually to the real summarizer profile before starting new reader jobs. Regenerate
+only unassigned reader packets after the change; do not restart active readers solely
+for the model split.
+
+Coordinator content ownership follows
+paper-summary/references/coordinator-contract.md: Sol schedules, validates and
+publishes; Terra owns paper interpretation and summary wording. A substantive content
+repair must return to a Terra reader rather than being written by Sol.
