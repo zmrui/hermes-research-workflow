@@ -22,8 +22,9 @@ collector/summarizer state, and stores user annotations separately by source SHA
 Independent task roots with disjoint output scopes may run concurrently.
 
 No automatic git push or cron sync is configured. Push reviewed source changes to
-the private origin; exclude runtime files and check GitHub visibility before first
-publication. Never use `git clean -fdx` on a live installation containing local config.
+origin; exclude runtime files and scan new history for private paths, credentials
+or unpublished paper content before pushing. Never use `git clean -fdx` on a live
+installation containing local config.
 
 
 Hermes currently logs an outside-skills-directory warning for these explicit
